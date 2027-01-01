@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Borgen</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #161c24; color: #d6cdb4; font: 18px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { width: min(30rem, 88vw); padding: 2rem 0; }
+  h1 { font: 4rem/1.1 "Palatino Linotype", Palatino, Georgia, serif; color: #b5a884; margin: 0 0 1rem; }
+  a.knapp { display: block; padding: .8rem 1rem; margin: 1rem 0; border: 1px solid #59636e; border-radius: 3px; background: #1b2129; color: #fff; text-align: center; text-decoration: none; }
+  a.knapp:hover, a.knapp:focus { border-color: #b5a884; background: #343f4c; }
+  ol { padding-left: 1.3rem; }
+  li { margin: .4rem 0; }
+  small { color: #8d8a80; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Borgen</h1>
+  <section id="bjuden" hidden>
+    <p>Du är inbjuden till en lobby. Steam ska vara igång.</p>
+    <a class="knapp" id="oppna" href="#">Öppna Borgen</a>
+    <p><small>Händer inget? Då finns spelet inte på datorn än. Ladda ner det här nedanför.</small></p>
+  </section>
+  <section>
+    <a class="knapp" href="https://github.com/Turingcop/elhefoklumpo/releases/latest/download/Borgen.zip">Ladda ner Borgen för Windows</a>
+    <ol>
+      <li>Packa upp zip-filen och starta Borgen.exe. Varnar Windows: Mer information, Kör ändå.</li>
+      <li>Skriv ditt namn och tryck Gå med. Då lär sig datorn att öppna inbjudningar.</li>
+      <li id="sist">Öppna inbjudan från din vän igen.</li>
+    </ol>
+  </section>
+  <p><small>Spelas med en vän på Steam. I vänlistan står det "Spacewar".</small></p>
+</main>
+<script>
+  // Lobbyns nummer står efter #, så det skickas aldrig till servern. Bara siffror godtas.
+  const nummer = /^#(\d{15,20})$/.exec(location.hash);
+  if (nummer) {
+    const lank = "borgen://gamed/" + nummer[1];
+    document.getElementById("bjuden").hidden = false;
+    document.getElementById("oppna").href = lank;
+    document.getElementById("sist").textContent = "Kom tillbaka hit och tryck Öppna Borgen.";
+    location.href = lank;
+  }
+  addEventListener("hashchange", () => location.reload());
+</script>
+</body>
+</html>
