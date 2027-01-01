@@ -1,4 +1,4 @@
-# Borgen
+# Borg
 
 Bygg en fästning och håll elden brinnande mot horden. För 1-4 spelare, Windows.
 

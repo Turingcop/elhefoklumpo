@@ -4,40 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; media-src 'self'">
+<title>Borg</title>
+<meta name="description" content="Bygg en fästning och håll elden brinnande. Skeletten är på väg, och de dansar.">
+<meta name="theme-color" content="#131a29">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Borg">
+<meta property="og:description" content="Bygg en fästning och håll elden brinnande. Skeletten är på väg, och de dansar.">
+<meta property="og:url" content="https://turingcop.github.io/elhefoklumpo/">
+<meta property="og:image" content="https://turingcop.github.io/elhefoklumpo/delning.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="632">
+<meta property="og:image:alt" content="En gorilla och en räv försvarar en rosa eld mot en hord skelett">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="ikon.png">
-<title>Borgen</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #161c24; color: #d6cdb4; font: 18px/1.5 "Segoe UI", system-ui, sans-serif; }
-  main { width: min(30rem, 88vw); padding: 2rem 0; }
-  h1 { font: 4rem/1.1 "Palatino Linotype", Palatino, Georgia, serif; color: #b5a884; margin: 0 0 1rem; }
-  a.knapp { display: block; padding: .8rem 1rem; margin: 1rem 0; border: 1px solid #59636e; border-radius: 3px; background: #1b2129; color: #fff; text-align: center; text-decoration: none; }
-  a.knapp:hover, a.knapp:focus { border-color: #b5a884; background: #343f4c; }
-  ol { padding-left: 1.3rem; }
-  li { margin: .4rem 0; }
-  small { color: #8d8a80; }
-  [hidden] { display: none; }
+  /* Färgerna är spelets (spel/palett.gd): MARKERING, ELD och MENY, och himlen i bilderna */
+  :root { --natt: #131a29; --yta: #1b2129; --kant: #59636e; --text: #d6cdb4; --guld: #b5a884; --rosa: #ee8dbb; --violett: #9a4bb8; --djup: #47227c; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--natt); color: var(--text); font: 1.125rem/1.55 "Segoe UI", system-ui, sans-serif; }
+  h1, h2 { font-family: "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400; line-height: 1.1; margin: 0; color: #f0e9d6; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
+  p { margin: .7rem 0 0; }
+  a { color: inherit; }
+  img, video { display: block; width: 100%; height: auto; }
+  small { font-size: .92rem; color: #aba48f; }
+  [hidden] { display: none !important; }
+  a:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
+
+  /* Öppningen: bilden fyller, texten ligger på himlen */
+  .topp { position: relative; min-height: min(100svh, 62vw); display: grid; align-items: start; overflow: hidden; }
+  .topp picture, .topp picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .topp img { object-fit: cover; object-position: 50% 100%; }
+  .topp::after { content: ""; position: absolute; inset: auto 0 0; height: 14%; background: linear-gradient(transparent, var(--natt)); }
+  .topp .text { position: relative; z-index: 1; width: min(34rem, 100%); padding: clamp(1.5rem, 5vh, 4rem) clamp(1.3rem, 5vw, 5rem); text-shadow: 0 1px 12px #0b1020; }
+  h1 { font-size: clamp(5rem, 13vw, 10rem); line-height: 1.12; margin-top: -.12em; color: #fff0f3; text-shadow: 0 0 36px rgba(238, 141, 187, .65), 0 0 90px rgba(154, 75, 184, .7); }
+  .topp p { font-size: clamp(1.15rem, 2vw, 1.4rem); }
+
+  a.knapp { display: inline-block; margin: 1.3rem 0 .2rem; padding: .85rem 1.8rem; border: 1px solid var(--rosa); border-radius: 4px; background: linear-gradient(#8a3fa8, #5b2b8c); color: #fff; font-size: 1.25rem; font-weight: 600; text-align: center; text-decoration: none; text-shadow: none; box-shadow: 0 0 30px rgba(154, 75, 184, .55); }
+  a.knapp:hover { background: linear-gradient(#a352c1, #6b37a0); }
+  #bjuden { margin: 1.2rem 0; padding: 1.1rem 1.3rem; border: 1px solid var(--rosa); border-radius: 4px; background: rgba(27, 33, 41, .93); }
+  #bjuden:not([hidden]) + #rad { display: none; }
+  #bjuden p:first-child { margin-top: 0; }
+  #bjuden .knapp { display: block; }
+  #bjuden small, .topp small { display: block; line-height: 1.4; }
+  .bara-mobil { display: none; }
+
+  main { width: min(74rem, 100%); margin: 0 auto; padding: 0 clamp(1.3rem, 4vw, 3rem); }
+  main > section { margin: clamp(3.5rem, 9vw, 7rem) 0; }
+  .hjaltar { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 3vw, 2.2rem); margin-top: 1.8rem; }
+  figure { margin: 0; }
+  figcaption { padding-top: 1rem; }
+  .bild { border: 1px solid #2c3446; border-radius: 4px; overflow: hidden; background: #1c2338; }
+  .rad { display: grid; grid-template-columns: 1.75fr 1fr; gap: clamp(1.2rem, 4vw, 3rem); align-items: center; }
+  .rad.vand .bild { order: 2; }
+  .rad.vand { grid-template-columns: 1fr 1.75fr; }
+
+  ol { list-style: none; counter-reset: steg; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 3vw, 2.2rem); margin: 1.8rem 0 0; padding: 0; }
+  li { counter-increment: steg; padding-top: 1rem; border-top: 2px solid var(--violett); }
+  li::before { content: counter(steg); display: block; font: 2.6rem/1 "Palatino Linotype", Palatino, Georgia, serif; color: var(--rosa); }
+  li strong { display: block; margin-top: .4rem; color: #f0e9d6; font-size: 1.2rem; }
+  li p { margin-top: .3rem; }
+  footer { padding: 2rem 1.3rem 3rem; text-align: center; }
+
+  @media (max-width: 760px) {
+    .rad, .rad.vand, ol { grid-template-columns: 1fr; }
+    .rad.vand .bild { order: 0; }
+    .hjaltar { grid-template-columns: 1fr; gap: 2.4rem; }
+    .topp { text-align: center; min-height: 0; }
+    .topp .text { width: 100%; padding-bottom: 104vw; }
+    .topp picture img { inset: auto 0 0; height: auto; aspect-ratio: 900 / 1168; }
+    .topp { background: #1b2744; }
+    .knapp { display: block; }
+  }
+  @media (pointer: coarse) and (max-width: 1100px) { .bara-mobil { display: block; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
+<header class="topp">
+  <picture>
+    <source media="(max-width: 760px)" srcset="oppning_mobil.webp" width="900" height="1168">
+    <img src="oppning.webp" width="1920" height="1080" fetchpriority="high" alt="Borggården i natten: en rosa eld brinner i mitten, gorillan svingar sin hillebard och räven spänner bågen mot skeletten som väller in.">
+  </picture>
+  <div class="text">
+    <h1>Borg</h1>
+    <div id="bjuden" hidden>
+      <p>Du är inbjuden till en lobby. Steam ska vara igång.</p>
+      <a class="knapp" id="oppna" href="#">Öppna Borg</a>
+      <p><small>Händer inget? Då finns spelet inte på datorn än. Ladda ner det här nedanför, skriv ditt namn i spelet, kom tillbaka hit och tryck Öppna Borg.</small></p>
+    </div>
+    <p id="rad">Håll elden brinnande.</p>
+    <a class="knapp" href="https://github.com/Turingcop/elhefoklumpo/releases/latest/download/Borgen-installation.exe">Ladda ner Borg</a>
+    <p><small>För Windows. 1–4 spelare.</small></p>
+    <p class="bara-mobil"><small>Spelet får inte plats i fickan. Öppna sidan på datorn.</small></p>
+  </div>
+</header>
+
 <main>
-  <h1>Borgen</h1>
-  <section id="bjuden" hidden>
-    <p>Du är inbjuden till en lobby. Steam ska vara igång.</p>
-    <a class="knapp" id="oppna" href="#">Öppna Borgen</a>
-    <p><small>Händer inget? Då finns spelet inte på datorn än. Ladda ner det här nedanför.</small></p>
-  </section>
   <section>
-    <a class="knapp" href="https://github.com/Turingcop/elhefoklumpo/releases/latest/download/Borgen-installation.exe">Ladda ner Borgen för Windows</a>
-    <ol>
-      <li>Öppna filen och tryck Installera. Varnar Windows: Mer information, Kör ändå.</li>
-      <li>Spelet startar. Skriv ditt namn.</li>
-      <li id="sist">Öppna inbjudan från din vän igen.</li>
-    </ol>
-    <p><small>Hellre utan installation? <a href="https://github.com/Turingcop/elhefoklumpo/releases/latest/download/Borgen.zip" style="color:inherit">Ladda ner som zip</a>, packa upp och starta Borgen.exe.</small></p>
+        <div class="hjaltar">
+      <figure>
+        <div class="bild"><img src="gonkimilian.webp" width="900" height="750" loading="lazy" alt="Gonkimilian, en stor gorilla i rött skärp, med hillebarden över axeln framför elden."></div>
+        <figcaption><h2>Gonkimilian</h2><p>Börjar han snurra, backa.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="bild"><img src="foxy.webp" width="900" height="750" loading="lazy" alt="Foxy-Glenn, en räv i blå halsduk, siktar med spänd pilbåge bredvid elden."></div>
+        <figcaption><h2>Foxy-Glenn</h2><p>Hoppar två gånger, skjuter tre pilar.</p></figcaption>
+      </figure>
+    </div>
   </section>
-  <p><small>Spelas med en vän på Steam. I vänlistan står det "Spacewar".</small></p>
+
+  <section class="rad">
+    <div class="bild"><video id="dans" poster="dans.webp" width="960" height="480" muted loop playsinline preload="none" aria-label="En hord skelett med yxor, spjut och sköldar dansar i takt i natten."><source src="dans.mp4" type="video/mp4"></video></div>
+    <div>
+      <h2>De dansar hela vägen fram</h2>
+    </div>
+  </section>
+
+  <section class="rad vand">
+    <div class="bild"><img src="bygge.webp" width="1280" height="640" loading="lazy" alt="En kanon på murkrönet skjuter mot skelett utanför borgen."></div>
+    <div>
+      <h2>Mur först, kanon sedan</h2>
+    </div>
+  </section>
+
+  <section>
+    <h2>Så spelar ni ihop</h2>
+    <ol>
+      <li><strong>Installera</strong><p>Filen är inte signerad. Varnar Windows: Mer information, Kör ändå.</p></li>
+      <li><strong>Starta Steam</strong><p>Var vänner med värden. Spelet syns som "Spacewar".</p></li>
+      <li><strong>Bjud in</strong><p>Starta lobby, kopiera inbjudan, skicka länken.</p></li>
+    </ol>
+  </section>
 </main>
+<footer><small><a href="https://github.com/Turingcop/elhefoklumpo/releases/latest/download/Borgen.zip">Utan installation (zip)</a> · <a href="LICENSER.txt">Licenser</a></small></footer>
 <script>
   // Lobbyns nummer står efter #, så det skickas aldrig till servern. Bara siffror godtas.
   const nummer = /^#(\d{15,20})$/.exec(location.hash);
@@ -45,10 +148,16 @@
     const lank = "borgen://gamed/" + nummer[1];
     document.getElementById("bjuden").hidden = false;
     document.getElementById("oppna").href = lank;
-    document.getElementById("sist").textContent = "Kom tillbaka hit och tryck Öppna Borgen.";
     location.href = lank;
   }
   addEventListener("hashchange", () => location.reload());
+
+  // Filmen hämtas och går bara när den syns, och inte alls för den som vill slippa rörelse.
+  const dans = document.getElementById("dans"), stilla = matchMedia("(prefers-reduced-motion: reduce)");
+  let syns = false;
+  const folj = () => { if (syns && !stilla.matches) dans.play().catch(() => {}); else dans.pause(); };
+  new IntersectionObserver(r => { syns = r[r.length - 1].isIntersecting; folj(); }, { threshold: .25 }).observe(dans);
+  stilla.addEventListener("change", folj);
 </script>
 </body>
 </html>

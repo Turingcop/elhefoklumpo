@@ -1,4 +1,4 @@
-BORGEN
+BORG
 Spelet innehåller program och typsnitt från andra, under licenserna nedan.
 
 ==== GODOT ENGINE (https://godotengine.org/license) ====
