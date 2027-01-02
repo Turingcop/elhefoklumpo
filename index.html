@@ -80,6 +80,11 @@
 
   ol { list-style: none; counter-reset: steg; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 3vw, 2.2rem); margin: 1.8rem 0 0; padding: 0; }
   ol.fyra { grid-template-columns: repeat(4, 1fr); }
+  ol.tva { grid-template-columns: 1fr 1fr; }
+  ol.bjud { counter-reset: steg 2; }
+  ol.bjud li { display: flex; flex-direction: column; }
+  ol.bjud .bild { width: min(24rem, 100%); margin-top: auto; }
+  ol.bjud p { padding-bottom: 1rem; }
   li { counter-increment: steg; padding-top: 1rem; border-top: 2px solid var(--violett); }
   li::before { content: counter(steg); display: block; font: 2.6rem/1 "Palatino Linotype", Palatino, Georgia, serif; color: var(--rosa); }
   li strong { display: block; margin-top: .4rem; color: #f0e9d6; font-size: 1.2rem; }
@@ -88,7 +93,7 @@
 
   @media (max-width: 1100px) { ol.fyra { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 760px) {
-    ol, ol.fyra { grid-template-columns: 1fr; }
+    ol, ol.fyra, ol.tva { grid-template-columns: 1fr; }
     .hjaltar, .par { grid-template-columns: 1fr; }
     .karta { display: block; padding-left: 2rem; }
     .karta::before { left: 6px; }
@@ -164,10 +169,14 @@
 
   <section>
     <h2>Så spelar ni ihop</h2>
-    <ol>
+    <ol class="tva">
       <li><strong>Installera</strong><p>Filen är inte signerad. Varnar Windows: Mer information, Kör ändå.</p></li>
       <li><strong>Starta Steam</strong><p>Var vänner med värden. Spelet syns som "Spacewar".</p></li>
-      <li><strong>Bjud in</strong><p>Starta lobby, kopiera inbjudan, skicka länken.</p></li>
+    </ol>
+    <ol class="bjud">
+      <li><strong>Starta lobby</strong><p>En av er är värd. Skriv ditt namn och tryck Starta lobby.</p><div class="bild"><img src="lobby_start.webp" width="720" height="1128" loading="lazy" alt="Spelets startskärm, med knappen Starta lobby inringad."></div></li>
+      <li><strong>Kopiera inbjudan</strong><p>Knappen kopierar en länk. Klistra in den i ett meddelande till din vän.</p><div class="bild"><img src="lobby_kopiera.webp" width="720" height="1128" loading="lazy" alt="Lobbyn i spelet, med knappen Kopiera inbjudan inringad."></div></li>
+      <li><strong>Vännen öppnar länken</strong><p>Då startar spelet hos din vän, som hamnar i lobbyn. Tryck Starta när alla är inne.</p><div class="bild"><img src="lobby_inne.webp" width="720" height="1128" loading="lazy" alt="Lobbyn med två spelare inne, och knappen Starta inringad."></div></li>
     </ol>
   </section>
 
