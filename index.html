@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; media-src 'self'">
-<title>Borg</title>
-<meta name="description" content="Bygg en fästning och håll elden brinnande. Skeletten är på väg, och de dansar.">
+<title>Rompenburg</title>
+<meta name="description" content="Bygg en fästning. Skeletten är på väg, och de dansar.">
 <meta name="theme-color" content="#131a29">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Borg">
-<meta property="og:description" content="Bygg en fästning och håll elden brinnande. Skeletten är på väg, och de dansar.">
-<meta property="og:url" content="https://turingcop.github.io/elhefoklumpo/">
-<meta property="og:image" content="https://turingcop.github.io/elhefoklumpo/delning.jpg">
+<meta property="og:title" content="Rompenburg">
+<meta property="og:description" content="Bygg en fästning. Skeletten är på väg, och de dansar.">
+<meta property="og:url" content="https://turingcop.github.io/rompenburg/">
+<meta property="og:image" content="https://turingcop.github.io/rompenburg/delning.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="632">
 <meta property="og:image:alt" content="En gorilla och en räv försvarar en rosa eld mot en hord skelett">
@@ -40,14 +40,13 @@
   .topp img { object-fit: cover; object-position: 50% 100%; }
   .topp::after { content: ""; position: absolute; inset: auto 0 0; height: 14%; background: linear-gradient(transparent, var(--natt)); }
   .topp .text { position: relative; z-index: 1; width: min(34rem, 100%); padding: clamp(1.5rem, 5vh, 4rem) clamp(1.3rem, 5vw, 5rem); text-shadow: 0 1px 12px #0b1020; }
-  h1 { font-size: clamp(5rem, 13vw, 10rem); line-height: 1.12; margin-top: -.12em; color: #fff0f3; text-shadow: 0 0 36px rgba(238, 141, 187, .65), 0 0 90px rgba(154, 75, 184, .7); }
+  h1 { font-size: clamp(3.6rem, 9vw, 8rem); line-height: 1.12; margin-top: -.12em; color: #fff0f3; text-shadow: 0 0 36px rgba(238, 141, 187, .65), 0 0 90px rgba(154, 75, 184, .7); }
   .topp p { font-size: clamp(1.15rem, 2vw, 1.4rem); }
 
   a.knapp { display: inline-block; margin: 1.3rem 0 .2rem; padding: .85rem 1.8rem; border: 1px solid var(--rosa); border-radius: 4px; background: linear-gradient(#8a3fa8, #5b2b8c); color: #fff; font-size: 1.25rem; font-weight: 600; text-align: center; text-decoration: none; text-shadow: none; box-shadow: 0 0 30px rgba(154, 75, 184, .55); }
   a.knapp span { margin-left: .5rem; font-size: .9rem; font-weight: 400; opacity: .8; white-space: nowrap; }
   a.knapp:hover { background: linear-gradient(#a352c1, #6b37a0); }
   #bjuden { margin: 1.2rem 0; padding: 1.1rem 1.3rem; border: 1px solid var(--rosa); border-radius: 4px; background: rgba(27, 33, 41, .93); }
-  #bjuden:not([hidden]) + #rad { display: none; }
   #bjuden p:first-child { margin-top: 0; }
   #bjuden .knapp { display: block; }
   #bjuden small, .topp small { display: block; line-height: 1.4; }
@@ -56,20 +55,45 @@
   main { width: min(74rem, 100%); margin: 0 auto; padding: 0 clamp(1.3rem, 4vw, 3rem); }
   main > section { margin: clamp(3.5rem, 9vw, 7rem) 0; }
   .hjaltar, .par { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 3vw, 2.2rem); margin-top: 1.8rem; }
+  /* Roadmapen: korten växelvis längs en linje, med en glöd där var och en sitter fast */
+  .karta { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(3rem, 7vw, 6rem); margin-top: 2.2rem; }
+  .karta::before { content: ""; position: absolute; inset: 0 auto 0 calc(50% - 1px); width: 2px; background: linear-gradient(var(--rosa), var(--violett) 60%, transparent); }
+  .karta > div { position: relative; grid-column: 1; grid-row: var(--n) / span 2; padding-bottom: 1.4rem; }
+  .karta > div:nth-child(even) { grid-column: 2; }
+  .karta > div::before { content: ""; position: absolute; top: calc(50% - .7rem); left: 100%; width: calc(clamp(3rem, 7vw, 6rem) / 2); height: 2px; background: var(--violett); }
+  .karta > div::after { content: ""; position: absolute; top: calc(50% - .7rem - 6px); left: calc(100% + clamp(3rem, 7vw, 6rem) / 2 - 7px); width: 14px; height: 14px; border-radius: 50%; background: #ffd9ea; box-shadow: 0 0 16px 4px var(--rosa); }
+  .karta > div:nth-child(even)::before { left: auto; right: 100%; }
+  .karta > div:nth-child(even)::after { left: auto; right: calc(100% + clamp(3rem, 7vw, 6rem) / 2 - 7px); }
+  .karta > div:nth-child(1) { --n: 1; }
+  .karta > div:nth-child(2) { --n: 2; }
+  .karta > div:nth-child(3) { --n: 3; }
+  .karta > div:nth-child(4) { --n: 4; }
+  .karta > div:nth-child(5) { --n: 5; }
+  .karta > div:nth-child(6) { --n: 6; }
+  .karta > div:nth-child(7) { --n: 7; }
+  .karta > div:nth-child(8) { --n: 8; }
+  .karta > div:nth-child(9) { --n: 9; }
   figure { margin: 0; }
   figcaption { padding-top: 1rem; }
   .bild { border: 1px solid #2c3446; border-radius: 4px; overflow: hidden; background: #1c2338; }
+  .bred { margin-top: clamp(1.6rem, 4vw, 2.6rem); }
 
   ol { list-style: none; counter-reset: steg; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 3vw, 2.2rem); margin: 1.8rem 0 0; padding: 0; }
+  ol.fyra { grid-template-columns: repeat(4, 1fr); }
   li { counter-increment: steg; padding-top: 1rem; border-top: 2px solid var(--violett); }
   li::before { content: counter(steg); display: block; font: 2.6rem/1 "Palatino Linotype", Palatino, Georgia, serif; color: var(--rosa); }
   li strong { display: block; margin-top: .4rem; color: #f0e9d6; font-size: 1.2rem; }
   li p { margin-top: .3rem; }
   footer { padding: 2rem 1.3rem 3rem; text-align: center; }
 
+  @media (max-width: 1100px) { ol.fyra { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 760px) {
-    ol { grid-template-columns: 1fr; }
+    ol, ol.fyra { grid-template-columns: 1fr; }
     .hjaltar, .par { grid-template-columns: 1fr; }
+    .karta { display: block; padding-left: 2rem; }
+    .karta::before { left: 6px; }
+    .karta > div::before, .karta > div:nth-child(even)::before { left: -1.6rem; right: auto; width: 1.6rem; }
+    .karta > div::after, .karta > div:nth-child(even)::after { left: calc(-2rem); right: auto; }
     .hjaltar { gap: 2.4rem; }
     .topp { text-align: center; min-height: 0; }
     .topp .text { width: 100%; padding-bottom: 104vw; }
@@ -88,14 +112,13 @@
     <img src="oppning.webp" width="1920" height="1080" fetchpriority="high" alt="Borggården i natten: en rosa eld brinner i mitten, gorillan svingar sin hillebard och räven skjuter tre pilar från luften mot skeletten som väller in.">
   </picture>
   <div class="text">
-    <h1>Borg</h1>
+    <h1>Rompenburg</h1>
     <div id="bjuden" hidden>
       <p>Du är inbjuden till en lobby. Steam ska vara igång.</p>
-      <a class="knapp" id="oppna" href="#">Öppna Borg</a>
-      <p><small>Händer inget? Då finns spelet inte på datorn än. Ladda ner det här nedanför, skriv ditt namn i spelet, kom tillbaka hit och tryck Öppna Borg.</small></p>
+      <a class="knapp" id="oppna" href="#">Öppna Rompenburg</a>
+      <p><small>Händer inget? Då finns spelet inte på datorn än. Ladda ner det här nedanför, skriv ditt namn i spelet, kom tillbaka hit och tryck Öppna Rompenburg.</small></p>
     </div>
-    <p id="rad">Håll elden brinnande.</p>
-    <a class="knapp" href="https://github.com/Turingcop/elhefoklumpo/releases/latest/download/Borgen-installation.exe">Ladda ner Borg <span>Alfa 19</span></a>
+    <a class="knapp" href="https://github.com/Turingcop/rompenburg/releases/latest/download/Borgen-installation.exe">Ladda ner Rompenburg <span>Alfa 0.2.1</span></a>
     <p><small>För Windows. 1–4 spelare.</small></p>
     <p class="bara-mobil"><small>Spelet får inte plats i fickan. Öppna sidan på datorn.</small></p>
   </div>
@@ -109,17 +132,33 @@
         <figcaption><h2>Gonkimilian</h2></figcaption>
       </figure>
       <figure>
-        <div class="bild"><video poster="foxy.webp" width="900" height="750" muted loop playsinline preload="none" aria-label="Foxy-Glenn, en räv i blå mantel, hoppar två gånger och skjuter tre pilar ner i en hord skelett."><source src="foxy.mp4" type="video/mp4"></video></div>
-        <figcaption><h2>Foxy-Glenn</h2></figcaption>
+        <div class="bild"><video poster="foxy.webp" width="900" height="750" muted loop playsinline preload="none" aria-label="Fawksy-Glenn, en räv i blå mantel, hoppar två gånger och skjuter tre pilar ner i en hord skelett."><source src="foxy.mp4" type="video/mp4"></video></div>
+        <figcaption><h2>Fawksy-Glenn</h2></figcaption>
       </figure>
     </div>
+    <div class="bild bred"><video poster="hopphugg.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Gonkimilian springer längs muren, hoppar ut över kanten med hillebarden över huvudet och slår ner mitt i en hord skelett, så att benen flyger."><source src="hopphugg.mp4" type="video/mp4"></video></div>
   </section>
 
   <section>
     <div class="bild"><video poster="dans.webp" width="1280" height="640" muted loop playsinline preload="none" aria-label="En hord skelett med yxor, spjut och sköldar dansar i takt i natten."><source src="dans.mp4" type="video/mp4"></video></div>
     <div class="par">
-      <div class="bild"><video poster="bygge.webp" width="960" height="480" muted loop playsinline preload="none" aria-label="Gonkimilian knuffar en kula i en stor bombard, Foxy-Glenn vevar upp röret, och skottet slår ner mitt i en hord skelett."><source src="bygge.mp4" type="video/mp4"></video></div>
-      <div class="bild"><video poster="meny.webp" width="960" height="480" muted loop playsinline preload="none" aria-label="Byggmenyn, ett hjul med mur, trälåda, kanon, ramp och bombard. En mur väljs och byggs, sedan en kanon uppe på muren."><source src="meny.mp4" type="video/mp4"></video></div>
+      <div class="bild"><video poster="bygge.webp" width="960" height="480" muted loop playsinline preload="none" aria-label="Gonkimilian knuffar en kula i en stor bombard, Fawksy-Glenn vevar in siktet i en hord skelett, och skottet slår ner just där."><source src="bygge.mp4" type="video/mp4"></video></div>
+      <div class="bild"><video poster="meny.webp" width="960" height="480" muted loop playsinline preload="none" aria-label="Byggmenyn, ett hjul med rivning, mur, trälåda, kanon, ramp och bombard. En mur väljs och byggs, sedan en kanon uppe på muren."><source src="meny.mp4" type="video/mp4"></video></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 lang="en">Current Roadmap</h2>
+    <div class="karta">
+      <div><div class="bild"><img src="koloss.webp" width="900" height="600" loading="lazy" alt="Ett jättelikt skelett kommer genom natten mot en stor bombard."></div></div>
+      <div><div class="bild"><img src="synergier.webp" width="900" height="600" loading="lazy" alt="Skelett i ett gulgrönt moln som har börjat brinna i ena kanten."></div></div>
+      <div><div class="bild"><img src="bep.webp" width="900" height="600" loading="lazy" alt="En okänd hjälte i siluett, hukad med en krokig käpp."></div></div>
+      <div><div class="bild"><img src="ting.webp" width="900" height="600" loading="lazy" alt="En okänd hjälte i siluett, med stora vingar."></div></div>
+      <div><div class="bild"><img src="ritning.webp" width="900" height="600" loading="lazy" alt="En upprullad ritning i siluett, med en stor kanon på hjul i lysande linjer."></div></div>
+      <div><div class="bild"><img src="baracker.webp" width="900" height="600" loading="lazy" alt="Ett långhus i siluett med ljus i fönstren, och tre vakter med spjut utanför."></div></div>
+      <div><div class="bild"><img src="vapen.webp" width="900" height="600" loading="lazy" alt="Fem vapen i siluett: två svärd, en stor yxa, en hammare och ett armborst."></div></div>
+      <div><div class="bild"><img src="facklor.webp" width="900" height="600" loading="lazy" alt="Två facklor med rosa lågor lyser upp gräset, och i den täta dimman där ljuset tar slut anas skelett."></div></div>
+      <div><div class="bild"><img src="fraga.webp" width="900" height="600" loading="lazy" alt="Ett frågetecken i siluett, med en glöd som punkt."></div></div>
     </div>
   </section>
 
@@ -134,14 +173,15 @@
 
   <section>
     <h2>Vill du bygga med?</h2>
-    <ol>
+    <ol class="fyra">
       <li><strong>Skaffa GitHub-konto</strong><p>Gratis på <a href="https://github.com/signup">github.com/signup</a>. Har du redan ett räcker det.</p></li>
       <li><strong>Skicka ditt användarnamn</strong><p>Bara namnet, direkt till mig. Aldrig lösenordet.</p></li>
       <li><strong>Tacka ja</strong><p>Inbjudan kommer med mejl från GitHub. Där finns koden och hur du kommer igång.</p></li>
+      <li><strong>Kör "kom igång"</strong><p>Allt är förberett för valfri kodagent. Prompten står i projektets README, och agenten frågar innan något installeras.</p></li>
     </ol>
   </section>
 </main>
-<footer><small><a href="https://github.com/Turingcop/elhefoklumpo/releases/latest/download/Borgen.zip">Utan installation (zip)</a> · <a href="LICENSER.txt">Licenser</a></small></footer>
+<footer><small><a href="https://github.com/Turingcop/rompenburg/releases/latest/download/Borgen.zip">Utan installation (zip)</a> · <a href="LICENSER.txt">Licenser</a></small></footer>
 <script>
   // Lobbyns nummer står efter #, så det skickas aldrig till servern. Bara siffror godtas.
   const nummer = /^#(\d{15,20})$/.exec(location.hash);
